@@ -1,9 +1,21 @@
 // Gera a pasta dist/ trocando {{WHATSAPP_URL}} e {{MAPS_URL}} pelos valores das variáveis de ambiente.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 
-const numero = (process.env.WHATSAPP_NUMBER || '').replace(/\D/g, '');   // só dígitos, com 55 + DDD
+// WHATSAPP_NUMBER aceita só o número (5599999999999) ou um link completo do WhatsApp
+// (https://wa.me/5599999999999?text=... ou https://api.whatsapp.com/send?phone=...&text=...).
+const bruto = (process.env.WHATSAPP_NUMBER || '').trim();
+let numero = bruto.replace(/\D/g, '');   // só dígitos, com 55 + DDD
+let mensagemDoLink = '';
+if (/^https?:\/\//i.test(bruto)) {
+  try {
+    const u = new URL(bruto);
+    const doCaminho = u.hostname.endsWith('wa.me') ? u.pathname.replace(/\D/g, '') : '';
+    numero = (u.searchParams.get('phone') || doCaminho).replace(/\D/g, '');
+    mensagemDoLink = u.searchParams.get('text') || '';
+  } catch { numero = ''; }
+}
 const mapa = (process.env.MAPS_URL || '').trim();
-const mensagem = process.env.WHATSAPP_MESSAGE ||
+const mensagem = process.env.WHATSAPP_MESSAGE || mensagemDoLink ||
   'Olá! Vi o Sumaúma Reserve e gostaria de saber mais.';
 
 const erros = [];
