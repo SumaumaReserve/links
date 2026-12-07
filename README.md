@@ -6,7 +6,7 @@ Estrutura: `src/index.html` (modelo), `src/og-image.jpg`, `build.mjs` (troca os 
 1. Importe o projeto. Framework Preset: **Other**.
 2. Build Command: `npm run build`. Output Directory: `dist`.
 3. Em Settings > Environment Variables, crie:
-   - `WHATSAPP_NUMBER`: 55 + DDD + número, só dígitos (ex.: 5599999999999)
+   - `WHATSAPP_NUMBER`: 55 + DDD + número, só dígitos (ex.: 5599999999999), um link do WhatsApp (wa.me / api.whatsapp.com) ou outro link https completo (ex.: link de rastreamento), usado do jeito que está
    - `MAPS_URL`: link completo do pin (Google Maps > Compartilhar > Copiar link)
    - `WHATSAPP_MESSAGE` (opcional): texto pré-preenchido
 4. Em Settings > Domains, adicione `sumaumareserve.com.br`.
